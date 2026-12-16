@@ -1,0 +1,38 @@
+{
+  "version": 1,
+  "author": "engine-cooling-ecu",
+  "editor": "wokwi",
+  "parts": [
+    { "type": "board-esp32-devkit-c-v4", "id": "esp", "top": 0, "left": 0, "attrs": { "builder": "esp-idf" } },
+    {
+      "type": "wokwi-slide-potentiometer",
+      "id": "sensor",
+      "top": 20,
+      "left": -290,
+      "attrs": { "value": "573", "travelLength": "30" }
+    },
+    { "type": "wokwi-text", "id": "sensor_text", "top": -10, "left": -270, "attrs": { "text": "Temperature sensor" } },
+    { "type": "wokwi-led", "id": "fan", "top": 40, "left": 200, "attrs": { "color": "blue", "label": "FAN" } },
+    { "type": "wokwi-resistor", "id": "r1", "top": 110, "left": 130, "attrs": { "value": "220" } },
+    {
+      "type": "wokwi-pushbutton",
+      "id": "tester",
+      "top": 170,
+      "left": 190,
+      "attrs": { "color": "red", "label": "CAN: clear DTC" }
+    }
+  ],
+  "connections": [
+    [ "esp:TX", "$serialMonitor:RX", "", [] ],
+    [ "esp:RX", "$serialMonitor:TX", "", [] ],
+    [ "sensor:VCC", "esp:3V3", "red", [] ],
+    [ "sensor:GND", "esp:GND.1", "black", [] ],
+    [ "sensor:SIG", "esp:34", "green", [] ],
+    [ "esp:18", "r1:1", "blue", [] ],
+    [ "r1:2", "fan:A", "blue", [] ],
+    [ "fan:C", "esp:GND.2", "black", [] ],
+    [ "esp:4", "tester:1.l", "orange", [] ],
+    [ "tester:2.l", "esp:GND.3", "black", [] ]
+  ],
+  "dependencies": {}
+}
