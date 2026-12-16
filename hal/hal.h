@@ -27,4 +27,7 @@ void hal_fan_set_duty(uint8_t percent);
 /* Returns false if the frame could not be queued for sending. */
 bool hal_can_send(const hal_can_frame_t *frame);
 
+/* Takes the oldest received frame. Returns false if there is none. */
+bool hal_can_receive(hal_can_frame_t *frame);
+
 #endif
