@@ -1,0 +1,19 @@
+# A loose connector: short glitches must not stop normal work.
+
+0      temp 95 0
+1000   sensor short
+1300   sensor ok
+1500   sensor open
+1900   sensor ok
+2100   sensor short
+2500   sensor ok
+3000   expect state NORMAL
+3000   expect fan 50
+3000   expect dtc 0
+
+# The same glitch, but longer than 500 ms
+4000   sensor short
+4600   expect state SENSOR_FAULT  # REQ-010
+4600   expect fan 100
+4600   expect dtc 1
+5000   end

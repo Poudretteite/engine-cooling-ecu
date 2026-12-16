@@ -1,0 +1,26 @@
+# The sensor wire breaks and is repaired. The tester clears the code.
+
+0      temp 90 0
+1000   expect state NORMAL
+1000   expect fan 25
+1000   expect dtc 0
+
+2000   sensor open
+2400   expect state NORMAL        # REQ-011: not confirmed yet
+2400   expect fan 25              # REQ-012: last good temperature
+3000   expect state SENSOR_FAULT  # REQ-013
+3000   expect fan 100
+3000   expect dtc 2
+
+4000   clear
+4500   expect dtc 2               # REQ-015: refused, the fault is still there
+
+5000   sensor ok
+6900   expect state SENSOR_FAULT  # REQ-014: needs 2 s of good signal
+7500   expect state NORMAL
+7500   expect fan 25
+7500   expect dtc 2               # still stored
+
+8000   clear
+8100   expect dtc 0               # REQ-041
+9000   end
