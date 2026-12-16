@@ -1,0 +1,29 @@
+# The engine overheats in a traffic jam and then cools down.
+
+0      temp 20 0
+1000   expect state NORMAL
+1000   expect fan 0
+
+1000   temp 95 5000
+7000   expect state NORMAL
+7000   expect fan 50            # REQ-021
+
+7000   temp 110 3000
+11000  expect state WARNING     # REQ-030
+11000  expect fan 100
+
+11000  temp 120 2000
+14000  expect state OVERHEAT    # REQ-031
+14000  expect fan 100           # REQ-034
+
+14000  temp 105 3000
+18000  expect state WARNING     # REQ-032
+
+18000  temp 83 4000
+23000  expect state NORMAL      # REQ-033
+23000  expect fan 20            # REQ-020: still on between 80 and 85 degC
+
+23000  temp 75 2000
+26000  expect fan 0             # REQ-020
+26000  expect dtc 0
+26000  end
